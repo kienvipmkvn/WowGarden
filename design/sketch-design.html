@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Garden - Plant Care App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4ade80;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4ade80, #22d3ee);
+            color: white;
+            box-shadow: 0 8px 32px rgba(74, 222, 128, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .garden-container {
+            position: relative;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .garden-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .plant-pot {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .plant-pot:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .plant {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: sway 3s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .plant-name {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .plant-status {
+            color: #4ade80;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .health-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .health-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            border-radius: 3px;
+            transition: width 2s ease;
+        }
+
+        .plant-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(74, 222, 128, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .stats-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .weather-widget {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1rem;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 500;
+        }
+
+        .weather-icon {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .weather-widget { display: none; }
+            .garden-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                🌱 Virtual Garden
+            </div>
+            <ul class="nav-links">
+                <li><a href="#garden">My Garden</a></li>
+                <li><a href="#marketplace">NFT Market</a></li>
+                <li><a href="#friends">Friends</a></li>
+                <li><a href="#profile">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="weather-widget">
+        <div class="weather-icon">☀️</div>
+        <div>Sunny</div>
+        <div>24°C</div>
+        <div style="font-size: 0.8rem; opacity: 0.8;">Perfect for growth!</div>
+    </div>
+
+    <section class="hero">
+        <h1>Grow Your Virtual Garden</h1>
+        <p>Care for beautiful plants, earn rewards, and trade unique NFTs in your digital paradise</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="startGardening()">Start Gardening</button>
+            <button class="btn btn-secondary" onclick="exploreMarket()">Explore NFT Market</button>
+        </div>
+    </section>
+
+    <div class="garden-container">
+        <div class="floating-particles" id="particles"></div>
+        
+        <div class="garden-grid" id="gardenGrid">
+            <!-- Plants will be dynamically generated here -->
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-title">AI Plant Doctor</div>
+                <div class="feature-desc">Get intelligent diagnosis and care recommendations powered by advanced AI</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🪙</div>
+                <div class="feature-title">NFT & Tokens</div>
+                <div class="feature-desc">Mint your mature plants as NFTs and earn $GARDEN tokens for activities</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <div class="feature-title">Achievements</div>
+                <div class="feature-desc">Unlock badges, climb leaderboards, and show off your gardening skills</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <div class="feature-title">Social Garden</div>
+                <div class="feature-desc">Visit friends' gardens, share tips, and build a community of plant lovers</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const plants = [
+            { emoji: '🌻', name: 'Sunny Sunflower', health: 95, status: 'Blooming', growthStage: 'mature' },
+            { emoji: '🌹', name: 'Royal Rose', health: 88, status: 'Healthy', growthStage: 'flowering' },
+            { emoji: '🌵', name: 'Desert Cactus', health: 100, status: 'Thriving', growthStage: 'adult' },
+            { emoji: '🌿', name: 'Green Fern', health: 72, status: 'Growing', growthStage: 'young' },
+            { emoji: '🌸', name: 'Cherry Blossom', health: 91, status: 'Blooming', growthStage: 'mature' },
+            { emoji: '🌱', name: 'Baby Sprout', health: 65, status: 'New Growth', growthStage: 'seedling' },
+            { emoji: '🌺', name: 'Tropical Hibiscus', health: 84, status: 'Flowering', growthStage: 'adult' },
+            { emoji: '🍀', name: 'Lucky Clover', health: 78, status: 'Healthy', growthStage: 'young' }
+        ];
+
+        function createPlantCard(plant, index) {
+            const delay = index * 0.2;
+            return `
+                <div class="plant-pot" style="animation-delay: ${delay}s" onclick="interactWithPlant('${plant.name}')">
+                    <div class="stats-overlay">
+                        Level ${Math.floor(plant.health / 20) + 1}
+                    </div>
+                    <div class="plant" style="animation-delay: ${delay}s">${plant.emoji}</div>
+                    <div class="plant-name">${plant.name}</div>
+                    <div class="plant-status">${plant.status}</div>
+                    <div class="health-bar">
+                        <div class="health-fill" style="width: ${plant.health}%; animation-delay: ${delay + 0.5}s"></div>
+                    </div>
+                    <div class="plant-actions">
+                        <button class="action-btn" onclick="waterPlant(event, '${plant.name}')" title="Water">💧</button>
+                        <button class="action-btn" onclick="fertilizePlant(event, '${plant.name}')" title="Fertilize">🌱</button>
+                        <button class="action-btn" onclick="harvestPlant(event, '${plant.name}')" title="Harvest">✂️</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGarden() {
+            const gardenGrid = document.getElementById('gardenGrid');
+            gardenGrid.innerHTML = plants.map((plant, index) => createPlantCard(plant, index)).join('');
+        }
+
+        function createFloatingParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 4 + 2) + 'px';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function waterPlant(event, plantName) {
+            event.stopPropagation();
+            showActionFeedback('💧 Watered ' + plantName + '!', event.target);
+            // Update plant health logic would go here
+        }
+
+        function fertilizePlant(event, plantName) {
+            event.stopPropagation();
+            showActionFeedback('🌱 Fertilized ' + plantName + '!', event.target);
+        }
+
+        function harvestPlant(event, plantName) {
+            event.stopPropagation();
+            showActionFeedback('✂️ Harvested ' + plantName + '!', event.target);
+        }
+
+        function interactWithPlant(plantName) {
+            const messages = [
+                `${plantName} is happy to see you! 😊`,
+                `${plantName} is growing beautifully! 🌟`,
+                `${plantName} loves your care! ❤️`,
+                `${plantName} is ready for the next growth stage! 🚀`
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create a temporary notification
+            const notification = document.createElement('div');
+            notification.textContent = randomMessage;
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(74, 222, 128, 0.9);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                font-weight: 600;
+                z-index: 2000;
+                animation: pulse 0.5s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 2000);
+        }
+
+        function showActionFeedback(message, target) {
+            const feedback = document.createElement('div');
+            feedback.textContent = message;
+            feedback.style.cssText = `
+                position: absolute;
+                top: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(34, 211, 238, 0.9);
+                color: white;
+                padding: 0.5rem 1rem;
+                border-radius: 15px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                z-index: 1000;
+                animation: float 2s ease forwards;
+            `;
+            
+            target.parentElement.style.position = 'relative';
+            target.parentElement.appendChild(feedback);
+            
+            setTimeout(() => {
+                if (feedback.parentElement) {
+                    feedback.parentElement.removeChild(feedback);
+                }
+            }, 2000);
+        }
+
+        function startGardening() {
+            document.getElementById('gardenGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function exploreMarket() {
+            alert('🌟 NFT Marketplace coming soon! Mint your mature plants as unique collectibles.');
+        }
+
+        // Simulate plant growth over time
+        function simulateGrowth() {
+            plants.forEach(plant => {
+                if (Math.random() < 0.1) { // 10% chance each cycle
+                    plant.health = Math.min(100, plant.health + Math.random() * 5);
+                }
+            });
+            renderGarden();
+        }
+
+        // Initialize the garden
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGarden();
+            createFloatingParticles();
+            
+            // Simulate plant growth every 10 seconds
+            setInterval(simulateGrowth, 10000);
+            
+            // Add some dynamic weather changes
+            const weatherStates = [
+                { icon: '☀️', desc: 'Sunny', temp: '24°C', message: 'Perfect for growth!' },
+                { icon: '🌤️', desc: 'Partly Cloudy', temp: '22°C', message: 'Great weather!' },
+                { icon: '🌧️', desc: 'Light Rain', temp: '19°C', message: 'Natural watering!' },
+                { icon: '⛅', desc: 'Cloudy', temp: '20°C', message: 'Cool and nice!' }
+            ];
+            
+            setInterval(() => {
+                const weather = weatherStates[Math.floor(Math.random() * weatherStates.length)];
+                const widget = document.querySelector('.weather-widget');
+                widget.innerHTML = `
+                    <div class="weather-icon">${weather.icon}</div>
+                    <div>${weather.desc}</div>
+                    <div>${weather.temp}</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">${weather.message}</div>
+                `;
+            }, 15000);
+        });
+    </script>
+</body>
+</html>

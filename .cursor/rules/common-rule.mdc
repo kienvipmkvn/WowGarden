@@ -1,0 +1,6 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+use ";" instead of "&&" when run multiple command in one line to prevent error when using powershell
