@@ -1,0 +1,99 @@
+# Angular
+/dist
+/tmp
+/out-tsc
+/bazel-out
+node_modules/
+npm-debug.log
+yarn-error.log
+.angular/cache
+.env
+
+# ASP.NET Core
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+.vs/
+.vscode/
+*.swp
+*.*~
+project.lock.json
+.DS_Store
+*.pyc
+nupkg/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PostgreSQL
+*.sql
+*.dump
+*.backup
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# IDE
+.idea/
+*.sln.iml
+.vscode/
+*.code-workspace
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Blockchain
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+.secret
+.keystore
+
+# IPFS
+.ipfs/
+.ipfs-cluster/
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Misc
+.DS_Store
+Thumbs.db 
