@@ -4,9 +4,9 @@
 
 **Backend**: ASP.NET Core 8 Web API (Microservice architecture)
 
-**Database**: PostgreSQL
+**Database**: MySQL hosted in Docker with persistant volumn
 
-**Message Queue**: RabbitMQ (for asynchronous inter-service communication)
+**Message Queue**: Kafka (for asynchronous inter-service communication)
 
 **AI Components**: Python-based microservices (Flask or FastAPI), containerized for deployment
 
