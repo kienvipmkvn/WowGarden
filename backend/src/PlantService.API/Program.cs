@@ -5,6 +5,10 @@ using Microsoft.IdentityModel.Tokens;
 using PlantService.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(8080); // critical for Docker
+});
 
 // Add services to the container.
 builder.Services.AddControllers();

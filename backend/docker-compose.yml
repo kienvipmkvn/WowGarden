@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  user-service:
+    build:
+      context: ./src/UserService.API
+      dockerfile: Dockerfile
+    container_name: wowgarden-user-service
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=user_service;User=wowgarden;Password=wowgarden;
+    networks:
+      - wowgarden-network
+
+  plant-service:
+    build:
+      context: ./src/PlantService.API
+      dockerfile: Dockerfile
+    container_name: wowgarden-plant-service
+    ports:
+      - "5002:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=plant_service;User=wowgarden;Password=wowgarden;
+    networks:
+      - wowgarden-network
+
+  weather-service:
+    build:
+      context: ./src/WeatherService.API
+      dockerfile: Dockerfile
+    container_name: wowgarden-weather-service
+    ports:
+      - "5003:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=weather_service;User=wowgarden;Password=wowgarden;
+    networks:
+      - wowgarden-network
+
+  notification-service:
+    build:
+      context: ./src/NotificationService.API
+      dockerfile: Dockerfile
+    container_name: wowgarden-notification-service
+    ports:
+      - "5004:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=notification_service;User=wowgarden;Password=wowgarden;
+    networks:
+      - wowgarden-network
+
+networks:
+  wowgarden-network:
+    name: wowgarden-network 

@@ -6,6 +6,10 @@ using WeatherService.API.Data;
 using WeatherService.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ListenAnyIP(8080); // critical for Docker
+});
 
 // Add services to the container.
 builder.Services.AddControllers();
